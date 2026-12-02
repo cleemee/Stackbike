@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Vierrad aus zwei Strängen, Draufsicht</title>
+<desc>Zwei Stränge aus Front, Sitzmodul und Heck liegen nebeneinander. Zwischen den Sitzmodulen sitzen ein starrer Querträger und einer mit Drehgelenk. Eine Spurstange koppelt die beiden Fronten.</desc>
+<rect width="680" height="340" fill="#ffffff"/>
+<g fill="#E1F5EE" stroke="#0F6E56" stroke-width="1">
+<rect x="40" y="60" width="150" height="56" rx="6"/>
+<rect x="210" y="60" width="260" height="56" rx="6"/>
+<rect x="490" y="60" width="150" height="56" rx="6"/>
+<rect x="40" y="220" width="150" height="56" rx="6"/>
+<rect x="210" y="220" width="260" height="56" rx="6"/>
+<rect x="490" y="220" width="150" height="56" rx="6"/>
+</g>
+<g fill="#FAECE7" stroke="#993C1D" stroke-width="1">
+<rect x="50" y="124" width="130" height="88" rx="6"/>
+<rect x="214" y="124" width="120" height="88" rx="6"/>
+<rect x="342" y="124" width="124" height="88" rx="6"/>
+</g>
+<g fill="#888780" stroke="#444441" stroke-width="0.5">
+<rect x="197" y="66" width="6" height="44" rx="2"/>
+<rect x="477" y="66" width="6" height="44" rx="2"/>
+<rect x="197" y="226" width="6" height="44" rx="2"/>
+<rect x="477" y="226" width="6" height="44" rx="2"/>
+</g>
+<g text-anchor="middle" font-size="14" font-weight="bold" fill="#085041">
+<text x="115" y="84">Front</text>
+<text x="340" y="84">Sitzmodul</text>
+<text x="565" y="84">Heck</text>
+<text x="115" y="244">Front</text>
+<text x="340" y="244">Sitzmodul</text>
+<text x="565" y="244">Heck</text>
+</g>
+<g text-anchor="middle" font-size="12" fill="#0F6E56">
+<text x="115" y="103">Lenkung, Vorderrad</text>
+<text x="340" y="103">Sattel, Tretlager, Akku</text>
+<text x="565" y="103">Eigenes Hinterrad</text>
+<text x="115" y="263">Lenkung, Vorderrad</text>
+<text x="340" y="263">Sattel, Tretlager, Akku</text>
+<text x="565" y="263">Eigenes Hinterrad</text>
+</g>
+<g text-anchor="middle" font-size="14" font-weight="bold" fill="#712B13">
+<text x="115" y="163">Spurstange</text>
+<text x="274" y="163">Querträger</text>
+<text x="404" y="163">Querträger</text>
+</g>
+<g text-anchor="middle" font-size="12" fill="#993C1D">
+<text x="115" y="182">Koppelt Lenkung</text>
+<text x="274" y="182">Starr</text>
+<text x="404" y="182">Mit Drehgelenk</text>
+</g>
+<g font-size="12" fill="#444441">
+<rect x="40" y="302" width="12" height="12" rx="2" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="58" y="312">Standardmodul</text>
+<rect x="180" y="302" width="12" height="12" rx="2" fill="#FAECE7" stroke="#993C1D"/>
+<text x="198" y="312">Zusatzteil fürs Vierrad</text>
+<rect x="380" y="300" width="6" height="16" rx="2" fill="#888780" stroke="#444441" stroke-width="0.5"/>
+<text x="394" y="312">Flansch</text>
+<path d="M530 308 L474 308 M482 303 L474 308 L482 313" fill="none" stroke="#444441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="538" y="312">Fahrtrichtung</text>
+</g>
+</svg>
