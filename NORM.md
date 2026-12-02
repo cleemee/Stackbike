@@ -57,10 +57,18 @@ Zum Tandem siehe Issue "Antrieb durch mehrere Sitzmodule".
 
 Verbindet Front, Sitzmodul, Lademodul und Heck.
 
-- **FEST:** Senkrechte, ebene Platte. Jedes Rohr endet gerade abgesägt an einer Flanschplatte. Rohre werden nie direkt aufeinander geschweißt.
+- **FEST:** Senkrechte, ebene Platte. Jedes Rohr endet gerade abgesägt an einer Flanschplatte. Über die Schnittstelle hinweg werden Rohre nie aufeinander geschweißt. Innerhalb eines Moduls sind ausgeklinkte Rohrverbindungen wie beim Fahrradrahmen erlaubt (E14).
 - **FEST:** 4 Schrauben möglichst weit außen, dazu 2 Passstifte für die Lage.
-- **STARTWERT:** Flanschhöhe 150 bis 200 mm. Je weiter die Schrauben auseinanderliegen, desto kleiner die Kraft pro Schraube aus dem Biegemoment.
-- **OFFEN:** Lochbild mit Maßen, Schraubengröße (M8 oder M10), Blechstärke, Passstift-Durchmesser.
+- **FEST (E13):** Flanschhöhe 220 mm. Ausgelegt bis Tandem und Lastenrad mit Standardrohr; Tridem mit gestrahlten Flanschflächen; es erreicht die Reserve aus E15 nicht (91 % statt höchstens 70 %). (Ersetzt den Startwert 150 bis 200 mm.)
+- **STARTWERT v0.2, Vorschlag aus der Überschlagsrechnung** ([docs/berechnung/modulflansch.md](docs/berechnung/modulflansch.md), ungeprüft):
+  - Flanschplatte 110 × 220 × 8 mm, Duplex 1.4462, Taille 60 mm breit zwischen z = −55 und +55
+  - 4 × M8 A4-80 (ISO 4762, Scheibe, Mutter) bei (±40, ±90) mm um die Flanschmitte, Durchgangsloch Ø 9, 24 Nm mit Montagepaste
+  - 2 Passstifte Ø 8 m6 bei (0, ±40). Nach hinten zeigende Flansche tragen die Stifte, nach vorn zeigende haben Bohrung (oben) und Langloch (unten)
+  - Kabeldurchführung Ø 25 in der Mitte, Flanschmitte 345 mm über Boden
+  - Freihaltezone Kette: In der Taille (|y| = 30 bis 55, z = −45 bis +33) hat kein Modul Material, dort läuft der obere Kettenstrang durch ([solorad-geometrie.md](docs/berechnung/solorad-geometrie.md))
+  - Ein Flansch darf außerhalb der Normkontur größer sein (z. B. Heck), die Normkontur selbst bleibt eben und frei
+  - Freihaltezonen: Ø 20 um jede Schraube plus Ø 20 × 120 mm Schlüsselraum dahinter, Ø 14 um jeden Stift
+- **OFFEN:** Bestätigung der Werte oben durch FEM und Versuch.
 - **FEST:** Der Flansch wird für die größte Konfiguration ausgelegt, die je gebaut werden soll. Er lässt sich nachträglich nicht verstärken.
 
 ### 4.2 Seitliches Lochbild am Sitzmodul
@@ -108,10 +116,10 @@ Gewählt ist jeweils der verbreitetste und günstigste Standard, nicht der neues
 | Schrauben | M5, M6, M8, Innensechskant, Edelstahl A4 | FEST |
 | Zubehör-Raster | M6 / 25 mm | FEST |
 | Fahrrad-Anbauteile | M5 / 64 mm | FEST |
-| Hauptrohre | rund 42,4 × 2 mm | STARTWERT |
+| Hauptrohre | rund 48,3 × 4,0 mm an den Flanschen, 42,4 × 2 Sattelrohr, 60,3 × 5 Steuerrohr, 26,9 × 2,6 Hinterbau, 26,9 × 2 Diagonalen | STARTWERT (E14, E15) |
 | Lochleisten | Flachstahl 30 × 5 mm | STARTWERT |
 | Bleche | 3, 5 und 8 mm | STARTWERT |
-| Steuerrohr | 1 1/8 Zoll, gerade | FEST |
+| Steuerrohr | 1 1/8 Zoll, gerade; Schalen EC49 (STARTWERT) | FEST |
 | Tretlager | BSA-Gewinde, 68 mm | FEST |
 | Sattelstütze | 27,2 mm | FEST |
 | Achse hinten | 135 mm | FEST |
@@ -127,7 +135,7 @@ Ziel: Alles am Rahmen lässt sich mit einem normalen Fahrrad-Multitool lösen.
 - **STARTWERT, Referenzrahmen:** Rohre aus Lean-Duplex 1.4162, Flansche und Knotenbleche aus Duplex 1.4462.
 - **FEST, zulässig für Nachbau:** V4A (1.4404). Auch V2A (1.4301), dann mit mehr Wandstärke und Verbindungen, in denen kein Salzwasser stehen bleibt.
 - **FEST:** Edelstahl auf Edelstahl frisst in Gewinden und Passungen. Montagepaste verwenden oder Materialpaarung wechseln.
-- **STARTWERT:** Zielgewicht des Rahmens pro Strang 4 bis 6 kg, bis 8 kg akzeptiert.
+- **FEST (E15):** Haltbarkeit geht vor Gewicht. Es gibt kein Gewichtsziel mehr; das Rahmengewicht wird nur berichtet (Solo-Rahmen v0.3: 19,4 kg). Jede Schweißnaht an einem Flansch bleibt bei höchstens 70 % ihrer zulässigen Dauerschwingbreite. Siehe [docs/haltbarkeit.md](docs/haltbarkeit.md).
 
 Hinweise zur Auslegung:
 

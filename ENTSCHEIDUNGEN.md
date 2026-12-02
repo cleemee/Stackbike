@@ -75,3 +75,33 @@ Was festgelegt wurde und warum. Neue Entscheidungen unten anhängen, alte nicht 
 **Entscheidung:** Pläne unter CERN-OHL-S, der Name bleibt geschützt. Die erste Kampagne verkauft Laserteile, Rohre und Pläne, kein fertiges E-Bike.
 
 **Warum:** Wer ein fertiges Elektrofahrzeug verkauft, braucht Konformitätsprüfungen für Rahmen, Elektrik und Akku. Ein Bausatz aus Rahmenteilen hat eine viel niedrigere Einstiegshürde und passt zur Selbstbau-Zielgruppe. Ein selbst entwickelter Akku kommt aus demselben Grund frühestens später.
+
+## E13: Flansch 220 mm hoch, Tridem nur mit dickwandigen Sitzmodulen
+
+**Entscheidung (2. Dezember 2026):** Der Modulflansch wird 220 mm hoch (Vorschlag 110 × 220 × 8 mm, 4 × M8). Ausgelegt ist er dauerfest für Solo, Lastenrad, Tandem und Vierrad mit Standardrohr 42,4 × 2. Ein Tridem nutzt denselben Flansch, braucht aber Sitzmodule aus 42,4 × 3,2 und gestrahlte Flanschflächen.
+
+**Warum:** Laut [Überschlagsrechnung](docs/berechnung/modulflansch.md) ist die Ermüdung der Naht Rohr/Flansch die Engstelle. Mit 200 mm lägen Tandem und Lastenrad an der Grenze, mit 260 mm würde jedes Modul größer und schwerer, nur damit das seltene Tridem passt. So bleibt die Schnittstelle kompakt, und nur wer ein Tridem baut, zahlt mit Gewicht (passt zu E6).
+
+**Verworfen:** 200 mm ohne Tridem, 260 mm mit Tridem aus Standardrohr.
+
+**Ersetzt:** Startwert Flanschhöhe 150 bis 200 mm in NORM 4.1. Die Einzelmaße bleiben STARTWERTE, bis FEM und Versuch sie bestätigen.
+
+## E14: Module als Rohrrahmen aus runden Standardrohren
+
+**Entscheidung (2. Dezember 2026):** Die Module werden wie Fahrradrahmen aus runden Edelstahl-Standardrohren gebaut (42,4, 26,9, 60,3 mm nach EN 10220). Bleche gibt es nur noch für die Modulflansche und die Ausfallplatten. Innerhalb eines Moduls werden Rohre ausgeklinkt aufeinander geschweißt. Am Flansch enden Rohre weiter gerade abgesägt auf der Platte.
+
+**Warum:** Wunsch der Projektleitung: mit den runden Standardrohren aus der Beschreibung bauen. Der Kasten aus Seitenblechen (v0.1) war schwer: der Rahmen wiegt als Rohrrahmen 17,0 statt 23,7 kg.
+
+**Ersetzt:** In NORM 4.1 den Satz "Rohre werden nie direkt aufeinander geschweißt" (gilt jetzt nur über die Schnittstelle hinweg) und in E7 die Begründung, dass flache Flansche das Ausklinken ersparen; das gilt nur noch am Flansch. In E13 die Rohrgröße fürs Tridem: 48,3 × 4,0 statt 42,4 × 3,2.
+
+**Kosten:** Ausklinken braucht eine Lochsäge mit Lehre oder lasergeschnittene Rohre. Die Gurtrohre an den Flanschen werden 42,4 × 3,2 statt 42,4 × 2, weil die Seitenbleche als Querschnitt fehlen.
+
+## E15: Ein Rahmen für 1000 Jahre: Haltbarkeit vor Gewicht
+
+**Entscheidung (2. Dezember 2026):** Ziel ist ein Rahmen, auf den man 1000 Jahre Garantie geben könnte. Haltbarkeit geht vor Gewicht. Das Gewichtsziel von 4 bis 6 kg pro Strang entfällt. Jede Schweißnaht an einem Modulflansch bleibt im ungünstigsten Standardfall (Solo, Vierrad, Tandem, Lastenrad) bei höchstens 70 % ihrer zulässigen Dauerschwingbreite, also mit Reserve über die Teilsicherheit 1,35 hinaus.
+
+**Warum:** Wunsch der Projektleitung. Stahl ermüdet unterhalb der Dauerfestigkeit nicht (E4), Edelstahl rostet nicht (E5), und alles, was verschleißt, ist angeschraubt (NORM 9). Ein Rahmen, der so gebaut ist, hat keinen eingebauten Grund, je kaputtzugehen. Die Reserve fängt ab, dass die Lastannahmen bisher geschätzt sind.
+
+**Folgen:** Gurtrohre an den Flanschen 48,3 × 4,0 statt 42,4 × 3,2, Steuerrohr 60,3 × 5 mit EC49-Schalen, Hinterbaustreben am Flansch weiter auseinander. Solo-Rahmen 19,4 kg. Das Tridem erreicht die Reserve nicht (91 %); es bleibt rechnerisch dauerfest, aber ohne Reserve. Was sonst noch für 1000 Jahre nötig ist, steht in [docs/haltbarkeit.md](docs/haltbarkeit.md).
+
+**Ersetzt:** Startwert Zielgewicht 4 bis 6 kg in NORM 6. In E13 die Rohrgröße fürs Tridem; das Tridem nutzt jetzt dieselben Sitzmodule.
