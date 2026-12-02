@@ -85,3 +85,13 @@ Was festgelegt wurde und warum. Neue Entscheidungen unten anhängen, alte nicht 
 **Verworfen:** 200 mm ohne Tridem, 260 mm mit Tridem aus Standardrohr.
 
 **Ersetzt:** Startwert Flanschhöhe 150 bis 200 mm in NORM 4.1. Die Einzelmaße bleiben STARTWERTE, bis FEM und Versuch sie bestätigen.
+
+## E14: Module als Rohrrahmen aus runden Standardrohren
+
+**Entscheidung (2. Dezember 2026):** Die Module werden wie Fahrradrahmen aus runden Edelstahl-Standardrohren gebaut (42,4, 26,9, 60,3 mm nach EN 10220). Bleche gibt es nur noch für die Modulflansche und die Ausfallplatten. Innerhalb eines Moduls werden Rohre ausgeklinkt aufeinander geschweißt. Am Flansch enden Rohre weiter gerade abgesägt auf der Platte.
+
+**Warum:** Wunsch der Projektleitung: mit den runden Standardrohren aus der Beschreibung bauen. Der Kasten aus Seitenblechen (v0.1) war schwer: der Rahmen wiegt als Rohrrahmen 17,0 statt 23,7 kg.
+
+**Ersetzt:** In NORM 4.1 den Satz "Rohre werden nie direkt aufeinander geschweißt" (gilt jetzt nur über die Schnittstelle hinweg) und in E7 die Begründung, dass flache Flansche das Ausklinken ersparen; das gilt nur noch am Flansch. In E13 die Rohrgröße fürs Tridem: 48,3 × 4,0 statt 42,4 × 3,2.
+
+**Kosten:** Ausklinken braucht eine Lochsäge mit Lehre oder lasergeschnittene Rohre. Die Gurtrohre an den Flanschen werden 42,4 × 3,2 statt 42,4 × 2, weil die Seitenbleche als Querschnitt fehlen.

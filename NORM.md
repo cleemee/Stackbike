@@ -57,9 +57,9 @@ Zum Tandem siehe Issue "Antrieb durch mehrere Sitzmodule".
 
 Verbindet Front, Sitzmodul, Lademodul und Heck.
 
-- **FEST:** Senkrechte, ebene Platte. Jedes Rohr endet gerade abgesägt an einer Flanschplatte. Rohre werden nie direkt aufeinander geschweißt.
+- **FEST:** Senkrechte, ebene Platte. Jedes Rohr endet gerade abgesägt an einer Flanschplatte. Über die Schnittstelle hinweg werden Rohre nie aufeinander geschweißt. Innerhalb eines Moduls sind ausgeklinkte Rohrverbindungen wie beim Fahrradrahmen erlaubt (E14).
 - **FEST:** 4 Schrauben möglichst weit außen, dazu 2 Passstifte für die Lage.
-- **FEST (E13):** Flanschhöhe 220 mm. Ausgelegt bis Tandem und Lastenrad mit Standardrohr; Tridem nur mit Sitzmodulen aus 42,4 × 3,2 und gestrahlten Flanschflächen. (Ersetzt den Startwert 150 bis 200 mm.)
+- **FEST (E13):** Flanschhöhe 220 mm. Ausgelegt bis Tandem und Lastenrad mit Standardrohr; Tridem nur mit dickwandigeren Sitzmodulen (Rohrrahmen v0.2: 48,3 × 4,0) und gestrahlten Flanschflächen. (Ersetzt den Startwert 150 bis 200 mm.)
 - **STARTWERT v0.2, Vorschlag aus der Überschlagsrechnung** ([docs/berechnung/modulflansch.md](docs/berechnung/modulflansch.md), ungeprüft):
   - Flanschplatte 110 × 220 × 8 mm, Duplex 1.4462, Taille 60 mm breit zwischen z = −55 und +55
   - 4 × M8 A4-80 (ISO 4762, Scheibe, Mutter) bei (±40, ±90) mm um die Flanschmitte, Durchgangsloch Ø 9, 24 Nm mit Montagepaste
@@ -116,7 +116,7 @@ Gewählt ist jeweils der verbreitetste und günstigste Standard, nicht der neues
 | Schrauben | M5, M6, M8, Innensechskant, Edelstahl A4 | FEST |
 | Zubehör-Raster | M6 / 25 mm | FEST |
 | Fahrrad-Anbauteile | M5 / 64 mm | FEST |
-| Hauptrohre | rund 42,4 × 2 mm | STARTWERT |
+| Hauptrohre | rund 42,4 × 3,2 mm an den Flanschen, 42,4 × 2 Sattelrohr, 26,9 × 2,6 Hinterbau, 26,9 × 2 Diagonalen | STARTWERT (E14) |
 | Lochleisten | Flachstahl 30 × 5 mm | STARTWERT |
 | Bleche | 3, 5 und 8 mm | STARTWERT |
 | Steuerrohr | 1 1/8 Zoll, gerade | FEST |

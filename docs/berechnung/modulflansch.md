@@ -24,7 +24,8 @@ Wer eine Annahme ändert, ändert sie im Skript und lässt es neu laufen.
 | Kabeldurchführung | Ø 25 in Flanschmitte | neu |
 | Flanschmitte über Boden | 345 mm (Kette läuft durch die Taille) | neu |
 | Auslegungsfall Dauer | Vierrad in der Kurve (87 %), Tandem und Lastenrad (ca. 75 %) mit Standardrohr | Tridem |
-| Tridem | nur mit Sitzmodulen aus 42,4 × 3,2 und gestrahlten Flanschflächen | |
+| Gurtrohre am Flansch | 42,4 × 3,2, Rohrrahmen ohne Seitenbleche (v0.2, E14) | |
+| Tridem | nur mit Sitzmodulen aus 48,3 × 4,0 und gestrahlten Flanschflächen | |
 
 Die Tridem-Frage ist entschieden, siehe Abschnitt 8 und E13.
 
@@ -110,16 +111,17 @@ Das ist die eigentliche Engstelle, nicht die Schraube.
 - **zulässige Schwingbreite 21,8 MPa**
 - Nach NORM 6 hängt das kaum von der Stahlsorte ab. Lean-Duplex hilft hier nicht.
 
-Querschnitt am Flansch: 2 Rohre 42,4 × 2 übereinander bei z = ± 75 mm, dazu 2 Seitenbleche 3 mm, die mit an
-den Flansch geschweißt sind: W = 48 300 mm³.
+Querschnitt am Flansch (Rohrrahmen v0.2, E14): 2 Rohre **42,4 × 3,2** übereinander bei z = ± 75 mm, keine
+Seitenbleche: W = 47 700 mm³. (v0.1 hatte 42,4 × 2 plus 2 Seitenbleche 3 mm mit fast demselben W, war aber schwerer.)
+Am Heck tragen 4 Streben 26,9 × 2,6 (z = +60 und −75): W = 45 400 mm³, Ausnutzung im Vierrad 92 %.
 
-Was der Kasten fürs Tridem bräuchte (W ≥ 64 400 mm³):
+Was das Tridem in der Mitte bräuchte (W ≥ 60 200 mm³):
 
 | Rohr | Rohrabstand | Flanschhöhe |
 |---|---|---|
-| 42,4 × 2,0 | ± 95 mm | ca. 260 mm |
-| **42,4 × 3,2** | **± 75 mm** | **220 mm, also der vorgeschlagene Flansch** |
-| 48,3 × 2,6 | ± 85 mm | ca. 245 mm |
+| 42,4 × 3,2 | ± 95 mm | ca. 260 mm |
+| 48,3 × 3,2 | ± 85 mm | ca. 245 mm |
+| **48,3 × 4,0** | **± 75 mm** | **220 mm, also der beschlossene Flansch** |
 
 Mit 200 mm Flanschhöhe (Rohre bei ± 65) lägen Lastenrad und Tandem bei rund 100 %, das Vierrad in der Kurve darüber. Deshalb 220 mm.
 
@@ -167,17 +169,16 @@ Die Trennfläche nach dem Schweißen prüfen und bei Bedarf planschleifen. Eine 
 
 ## 7. Was dabei herauskommt, und was nicht passt
 
-- Das parametrische Modell [cad/sitzmodul.py](../../cad/sitzmodul.py) wiegt mit diesen Werten **rund 9,5 kg** (Sitzmodul allein; ganzer Solo-Rahmen 23,7 kg, siehe [solorad-geometrie.md](solorad-geometrie.md);
-  Duplex, ohne Schrauben). Davon Flansche 2,2 kg, Seitenbleche 4,0 kg, Rohre 2,8 kg.
-  **Das Gewichtsziel 4 bis 6 kg pro Strang (NORM 6) ist damit klar verfehlt.**
-  Hebel: größere Fenster in den Seitenblechen, Seitenbleche nur nahe den Flanschen, Flansch 5 mm statt 8 mm.
-  Jeder Hebel kostet Steifigkeit oder Dauerfestigkeit und muss nachgerechnet werden.
-- Das Tridem passt nicht in denselben Kasten wie Solo und Tandem.
+- Als Rohrrahmen (v0.2) wiegt das Sitzmodul **7,3 kg**, der ganze Solo-Rahmen **17,0 kg**
+  (v0.1 mit Seitenblechen: 9,5 und 23,7 kg). Details in [solorad-geometrie.md](solorad-geometrie.md).
+  **Das Gewichtsziel 4 bis 6 kg pro Strang (NORM 6) ist weiter klar verfehlt.** Allein die 4 Flansche wiegen 5,2 kg.
+- Das Tridem braucht in der Mitte dickere Rohre als Solo und Tandem.
+- Torsion im Sitzmodul beim Vierrad (starrer Querträger) ist im Rohrfachwerk noch nicht nachgewiesen, siehe solorad-geometrie.md.
 
 ## 8. Entscheidung
 
 Entschieden am 2. Dezember 2026 ([E13](../../ENTSCHEIDUNGEN.md)): **Flansch 220 mm**, das Tridem bekommt dickwandige
-Sitzmodule (42,4 × 3,2) und gestrahlte Flanschflächen, aber denselben Flansch.
+Sitzmodule und gestrahlte Flanschflächen, aber denselben Flansch. Mit dem Rohrrahmen (E14) heißt das 48,3 × 4,0.
 
 ## 9. Was noch fehlt
 

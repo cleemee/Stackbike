@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Stackbike Solo-Rad v0.1: Front + Sitzmodul + Heck zusammengesetzt
+Stackbike Solo-Rad v0.2: Front + Sitzmodul + Heck zusammengesetzt
 
 ACHTUNG: Erster Entwurf, ungeprüft. Nicht bauen und fahren.
 
@@ -98,7 +98,7 @@ def main():
     print(f"  Sattelrohr oben: {(S.P['sr_z_oben'] - S.P['tl_z']) / sin(sr_a):.0f} mm ab Tretlagermitte")
     print(f"  Tretlager hinter Vorderachse {bb[0]:.0f} mm, vor Hinterachse {X_HA - bb[0]:.0f} mm")
 
-    asm = cq.Assembly(name="solorad_v0_1")
+    asm = cq.Assembly(name="solorad_v0_2")
     for n, w in teile.items():
         asm.add(w, name=n)
     for i, rad in enumerate(laufraeder()):

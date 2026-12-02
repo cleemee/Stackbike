@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """
-Stackbike Sitzmodul v0.1, parametrisches Modell (Issue #2)
+Stackbike Sitzmodul v0.2, parametrisches Modell (Issue #2)
+
+v0.2: Rohrfachwerk aus runden Standard-Edelstahlrohren statt Kasten aus Seitenblechen.
+Bleche nur noch, wo es nicht anders geht: die beiden Modulflansche.
 
 ACHTUNG: Erster Entwurf. Alle Maße sind ungeprüfte Startwerte, abgeleitet aus
 der Überschlagsrechnung in docs/berechnung/modulflansch.md. Nicht bauen und
@@ -10,7 +13,6 @@ Erzeugt mit CadQuery (https://cadquery.readthedocs.io):
   cad/export/sitzmodul.step            Baugruppe als STEP (öffnet in FreeCAD)
   cad/export/modulflansch_vorn.dxf     Laserkontur Flansch vorn (Bohrung + Langloch)
   cad/export/modulflansch_hinten.dxf   Laserkontur Flansch hinten (Stiftbohrungen)
-  cad/export/seitenblech.dxf           Laserkontur Seitenblech (2x)
 
 Aufruf:   pip install cadquery
           python3 cad/sitzmodul.py
@@ -26,6 +28,7 @@ so läuft die Kette durch die Flanschtaille, siehe docs/berechnung/solorad-geome
 from math import tan, sin, cos, radians
 from pathlib import Path
 import cadquery as cq
+import rohr as R
 
 # ---------------------------------------------------------------------------
 # Parameter (alle STARTWERT, siehe docs/berechnung/modulflansch.md)
@@ -44,23 +47,23 @@ P = dict(
 
     # Modul
     laenge=600.0,      # Flansch-Außenseite bis Flansch-Außenseite
-    rohr_d=42.4, rohr_t=2.0,   # Hauptrohre, Lean-Duplex 1.4162
-    rohr_e=75.0,       # Rohrmitten bei z = ±75
-    sb_t=3.0,          # Seitenblech
-    sb_fenster=True,   # Erleichterungsfenster in den Seitenblechen
+    rohr_d=42.4, rohr_t=3.2,   # Gurtrohre 42,4 x 3,2, Lean-Duplex 1.4162 (Naht am Flansch!)
+    rohr_e=75.0,       # Gurtrohre bei z = ±75 an den Flanschen
+    gurt="42,4x3,2", sattel="42,4x2,0", diag="26,9x2,0",
+    diag_vorn_x=70.0,  # Diagonale vorn: Tretlager -> Oberrohr bei x = 70
+    diag_hinten=(330.0, 540.0),  # Diagonale hinten: Oberrohr x = 330 -> Unterrohr x = 540
 
     # Tretlager-Aufnahme (Gehäuse für tauschbaren Einsatz, NORM 9)
-    tl_x=250.0, tl_z=-20.0,
+    tl_x=250.0, tl_z=-55.0,   # Unterrohr läuft ins Tretlagergehäuse
     tl_d=60.3, tl_t=2.9, tl_l=68.0,  # Innen 54,5: passt für Tandem-Exzenter (OFFEN)
 
     # Sattelrohr zwischen den hochgezogenen Seitenblechen
     sr_winkel=73.0,    # Grad zur Waagrechten, Achse durch Tretlagermitte
-    sr_z_unten=108.0,  # Achspunkt unteres Rohrende (über dem Oberrohr)
     sr_z_oben=330.0,   # Oberkante Turm
     sr_ueberstand=10.0,
 
     # Lochleiste Akku (NORM 4.3: M6 im 25-mm-Raster)
-    ll_b=30.0, ll_t=5.0, ll_x0=40.0, ll_x1=240.0, ll_raster=25.0, ll_loch=6.6,
+    ll_b=30.0, ll_t=5.0, ll_x0=30.0, ll_x1=230.0, ll_raster=25.0, ll_loch=6.6,
 )
 
 RHO = 7.8e-6  # kg/mm³ (Duplex ca. 7,8)
@@ -106,34 +109,6 @@ def flansch_flach(hinten: bool, ohren=()):
     return w
 
 
-def seitenblech_flach():
-    """Seitenblech flach: u = x, v = z, Dicke in +Z. Kasten zwischen den Flanschen,
-    Turm für das Sattelrohr, Loch für das Tretlagergehäuse."""
-    t, fl_t, L, e = P["sb_t"], P["fl_t"], P["laenge"], P["rohr_e"]
-    x0, x1 = fl_t, L - fl_t
-    zt = P["sr_z_oben"]
-    xa, xb = x_sattelrohr(e), x_sattelrohr(zt)
-    pts = [(x0, -e), (x1, -e), (x1, e),
-           (xa + 75, e), (xb + 28, zt), (xb - 28, zt), (xa - 75, e),
-           (x0, e)]
-    w = cq.Workplane("XY").polyline(pts).close().extrude(t)
-    # Tretlagergehäuse
-    w = w.copyWorkplane(cq.Workplane("XY", origin=(0, 0, t))).center(P["tl_x"], P["tl_z"]).hole(P["tl_d"] + 0.4)
-    # Erleichterungsfenster (Abstand 40 mm zu Flanschen, Tretlager und Turm)
-    if P["sb_fenster"]:
-        hz = 2 * (e - P["rohr_d"] / 2 - 14)  # Steg oben/unten zum Rohr
-        wins = [(x0 + 40, P["tl_x"] - P["tl_d"] / 2 - 25),
-                (xa + 75 + 15, x1 - 40)]
-        for a, b in wins:
-            if b - a > 30:
-                w = w.cut(cq.Workplane("XY").center((a + b) / 2, 0)
-                          .rect(b - a, hz).extrude(t).edges("|Z").fillet(min(15, hz / 2 - 1)))
-    # Entwässerung unten an beiden Enden
-    for xx in (x0 + 15, x1 - 15):
-        w = w.copyWorkplane(cq.Workplane("XY", origin=(0, 0, t))).center(xx, -e + 8).hole(6)
-    return w
-
-
 def stelle_flansch(w, x):
     """Flach erzeugte Flanschplatte (u=y, v=z, Dicke z) in die Ebene YZ legen, Dicke in +x."""
     return w.rotate((0, 0, 0), (1, 1, 1), 120).translate((x, 0, 0))
@@ -171,42 +146,50 @@ def rohr(d, t, laenge):
 # Baugruppe
 # ---------------------------------------------------------------------------
 def baugruppe():
+    """Rohrfachwerk: Ober- und Unterrohr (Gurte) zwischen den Flanschen, Sattelrohr vom
+    Tretlager nach oben, je eine Diagonale vorn und hinten. Ober- und Unterrohr sind am
+    Sattelrohr bzw. am Tretlagergehäuse geteilt und dort ausgeklinkt (Fischmaul)."""
     L, ft, e = P["laenge"], P["fl_t"], P["rohr_e"]
-    r = P["rohr_d"] / 2
     teile = {}
-
     teile["flansch_vorn"] = stelle_flansch(flansch_flach(False), 0)
     teile["flansch_hinten"] = stelle_flansch(flansch_flach(True), L - ft)
-
     teile["passstifte"] = passstifte(L - ft)
 
-    # Hauptrohre
-    for name, z in (("oberrohr", e), ("unterrohr", -e)):
-        teile[name] = cq.Workplane("YZ").center(0, z).circle(r).circle(r - P["rohr_t"]) \
-            .extrude(L - 2 * ft).translate((ft, 0, 0))
-
-    # Seitenbleche: flach (u=x, v=z, Dicke z) -> Ebene XZ bei y = r ... r+t
-    sb = seitenblech_flach()
-    # (u,v,w) -> (u, w, v): Drehung um x um +90° bildet (x,y,z)->(x,-z,y)
-    teile["seitenblech_links"] = stelle_seitenblech(sb, r, P["sb_t"])
-    teile["seitenblech_rechts"] = stelle_seitenblech(sb, -r, P["sb_t"])
-
-    # Tretlagergehäuse quer
+    vorn, hinten = R.halbraum_x(ft, -1), R.halbraum_x(L - ft, +1)
+    bb = (P["tl_x"], 0.0, P["tl_z"])
+    tl_voll = cq.Workplane("XY").add(cq.Solid.makeCylinder(
+        P["tl_d"] / 2, P["tl_l"], cq.Vector(bb[0], -P["tl_l"] / 2, bb[2]), cq.Vector(0, 1, 0)))
     teile["tretlagergehaeuse"] = cq.Workplane("XZ").center(P["tl_x"], P["tl_z"]) \
-        .circle(P["tl_d"] / 2).circle(P["tl_d"] / 2 - P["tl_t"]) \
-        .extrude(P["tl_l"] / 2, both=True)
+        .circle(P["tl_d"] / 2).circle(P["tl_d"] / 2 - P["tl_t"]).extrude(P["tl_l"] / 2, both=True)
 
-    # Sattelrohr 42,4 x 2 (gleiches Rohr wie Hauptrohre), tangential zwischen den Seitenblechen
+    # Sattelrohr: Achse durch Tretlagermitte, unten am Gehäuse ausgeklinkt
     a = radians(P["sr_winkel"])
-    lsr = (P["sr_z_oben"] - P["sr_z_unten"]) / sin(a) + P["sr_ueberstand"]
-    p0 = (x_sattelrohr(P["sr_z_unten"]), 0, P["sr_z_unten"])
-    sr = cq.Workplane("XY").circle(r).circle(r - P["rohr_t"]).extrude(lsr)
-    sr = sr.rotate((0, 0, 0), (0, 1, 0), 90 - P["sr_winkel"]).translate(p0)
-    teile["sattelrohr"] = sr
+    s_oben = (P["sr_z_oben"] - P["tl_z"]) / sin(a)
+    sr0, sr1 = bb, (bb[0] + s_oben * cos(a), 0.0, P["sr_z_oben"])
+    teile["sattelrohr"] = R.rohr(sr0, sr1, P["sattel"]).cut(tl_voll)
+    sr_voll = R.voll(sr0, sr1, P["sattel"], 50)
 
-    # Lochleiste Akku auf dem Oberrohr
+    # Oberrohr vorn/hinten, am Sattelrohr geteilt
+    xs = x_sattelrohr(e)
+    teile["oberrohr_vorn"] = R.rohr((0, 0, e), (xs, 0, e), P["gurt"]).cut(vorn).cut(sr_voll)
+    teile["oberrohr_hinten"] = R.rohr((xs, 0, e), (L, 0, e), P["gurt"]).cut(hinten).cut(sr_voll)
+    ob_voll = R.voll((0, 0, e), (L, 0, e), P["gurt"])
+    # Unterrohr vorn/hinten, am Tretlagergehäuse geteilt
+    teile["unterrohr_vorn"] = R.rohr((0, 0, -e), (bb[0], 0, -e), P["gurt"]).cut(vorn).cut(tl_voll)
+    teile["unterrohr_hinten"] = R.rohr((bb[0], 0, -e), (L, 0, -e), P["gurt"]).cut(hinten).cut(tl_voll)
+    ub_voll = R.voll((0, 0, -e), (L, 0, -e), P["gurt"])
+
+    # Diagonalen
+    teile["diagonale_vorn"] = R.rohr(bb, (P["diag_vorn_x"], 0, e), P["diag"]) \
+        .cut(tl_voll).cut(ob_voll)
+    x0, x1 = P["diag_hinten"]
+    teile["diagonale_hinten"] = R.rohr((x0, 0, e), (x1, 0, -e), P["diag"]) \
+        .cut(ob_voll).cut(ub_voll).cut(sr_voll)
+
+    # Lochleiste Akku auf dem vorderen Oberrohr
+    r = P["rohr_d"] / 2
     teile["lochleiste_akku"] = lochleiste_flach().translate((0, 0, e + r))
-    return teile, sb
+    return teile, None
 
 
 def main():
@@ -215,23 +198,20 @@ def main():
 
     blau, rohr, blech = (0.27, 0.51, 0.71), (0.75, 0.75, 0.78), (0.83, 0.83, 0.83)
     farben = dict(flansch_vorn=blau, flansch_hinten=blau, passstifte=(0.1, 0.1, 0.1),
-                  oberrohr=rohr, unterrohr=rohr, sattelrohr=rohr,
-                  seitenblech_links=blech, seitenblech_rechts=blech,
                   tretlagergehaeuse=(0.5, 0.5, 0.5), lochleiste_akku=(0.95, 0.6, 0.1))
-    asm = cq.Assembly(name="sitzmodul_v0_1")
+    asm = cq.Assembly(name="sitzmodul_v0_2")
     gesamt = 0.0
     print(f"{'Teil':22s} {'Masse kg':>8s}")
     for name, w in teile.items():
         m = w.val().Volume() * RHO
         gesamt += m
         print(f"{name:22s} {m:8.2f}")
-        asm.add(w, name=name, color=cq.Color(*farben.get(name, (0.5, 0.5, 0.5))))
+        asm.add(w, name=name, color=cq.Color(*farben.get(name, rohr)))
     print(f"{'Summe':22s} {gesamt:8.2f}")
 
     asm.save(str(OUT / "sitzmodul.step"))
     for name, w in (("modulflansch_vorn", flansch_flach(False)),
-                    ("modulflansch_hinten", flansch_flach(True)),
-                    ("seitenblech", sb)):
+                    ("modulflansch_hinten", flansch_flach(True))):
         cq.exporters.export(w.section(), str(OUT / f"{name}.dxf"))
     print(f"Exportiert nach {OUT}")
 

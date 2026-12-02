@@ -107,7 +107,7 @@ def tube(D, t):
     return A, I
 
 
-def box_section(D=42.4, t=2.0, e=75.0, t_side=3.0, h_side=None):
+def box_section(D=42.4, t=3.2, e=75.0, t_side=0.0, h_side=None):
     """Zwei Rohre bei z = ±e in y = 0, Seitenbleche tangential (y = ±D/2),
     Höhe h_side (Standard 2e), an den Flansch geschweißt."""
     if h_side is None:
@@ -189,7 +189,7 @@ def main():
     out = []
     p = out.append
     sec = box_section()
-    p("=== Querschnitt Sitzmodul am Flansch (2 Rohre 42,4x2 bei z=±75 + 2 Seitenbleche 3 mm) ===")
+    p("=== Querschnitt am Flansch, Rohrrahmen v0.2: 2 Rohre 42,4x3,2 bei z=±75, ohne Seitenbleche ===")
     p(f"A = {sec['A']:.0f} mm²,  I = {sec['I']/1e6:.3f}e6 mm⁴,  W = {sec['W']:.0f} mm³")
     p(f"Zulässige Schwingbreite Naht: Δσ_D/γ_Mf = {DS_D:.1f}/{GAMMA_MF} = {DS_D/GAMMA_MF:.1f} MPa")
     p("")
@@ -300,12 +300,23 @@ def main():
           f"extrem {AY_EXTREM} g + 1 g: {(M1+Mte)/1e3:.0f} Nm")
     p("")
 
-    s32 = box_section(42.4, 3.2)
-    p(f"Tridem mit Sitzmodulen aus 42,4x3,2 (gleicher Flansch): W = {s32['W']:.0f} mm³, "
+    # Heck v0.2: 4 Streben 26,9x2,6 bei z = +60 und -75
+    A_s, I_s = tube(26.9, 2.6)
+    zc = (60 - 75) / 2
+    I_h = 4 * I_s + 2 * A_s * ((60 - zc)**2 + (-75 - zc)**2)
+    W_h = I_h / (60 - zc + 26.9 / 2)
+    M_h = max(abs(section_loads(c, xs, 1.0)[0]) for c in CONFIGS if c["name"] != "Tridem" for xs in c["flanges"][-1:])
+    Mt_h = vierrad_kurve(vs, vs["flanges"][-1], AY_DAUER)[0]
+    dM_h = 2 * LF_DAUER_AMPL * section_loads(vs, vs["flanges"][-1], 1.0)[0] + 2 * Mt_h
+    p(f"Heckflansch, 4 Streben 26,9x2,6: W = {W_h:.0f} mm³; Vierrad-Kurve Schwingbreite {dM_h/1e3:.0f} Nm -> "
+      f"Ausnutzung {dM_h/W_h/(DS_D/GAMMA_MF)*100:.0f} %; größtes 1-g-Moment am Heck ohne Tridem {M_h/1e3:.0f} Nm")
+    p("")
+    s32 = box_section(48.3, 4.0)
+    p(f"Tridem mit Sitzmodulen aus 48,3x4,0 (gleicher Flansch): W = {s32['W']:.0f} mm³, "
       f"Ausnutzung Naht {2*LF_DAUER_AMPL*M1_tri/s32['W']/(DS_D/GAMMA_MF)*100:.0f} %")
     p("")
     p(f"=== Tridem dauerfest: nötiges W = {W_req:.0f} mm³ ===")
-    for D, t in ((42.4, 2.0), (42.4, 3.2), (48.3, 2.6)):
+    for D, t in ((42.4, 3.2), (48.3, 3.2), (48.3, 4.0)):
         for e in range(65, 136, 10):
             s = box_section(D, t, e)
             if s["W"] >= W_req:
