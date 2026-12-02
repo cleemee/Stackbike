@@ -21,11 +21,11 @@ G = 9.81  # m/s²
 # ---------------------------------------------------------------------------
 # Annahmen: Geometrie der Module (STARTWERTE)
 # ---------------------------------------------------------------------------
-L_FRONT = 550   # mm, Vorderachse bis Flansch Front/nächstes Modul
+L_FRONT = 450   # mm, Vorderachse bis Flansch Front/nächstes Modul
 L_SITZ = 600    # mm, Flansch bis Flansch
 L_LADE = 800    # mm, Flansch bis Flansch
 L_HECK = 450    # mm, Flansch bis Hinterachse
-H_FLANSCH = 330  # mm, Höhe der Flanschmitte über Boden
+H_FLANSCH = 345  # mm, Höhe der Flanschmitte über Boden
 
 RIDER_KG = 100   # Auslegungsgewicht pro Fahrer (wie ISO 4210)
 RIDER_H = 1000   # mm, Schwerpunkthöhe Fahrer
@@ -163,6 +163,28 @@ MX_EXTREM = 600e3      # Nmm, Torsion extrem (seitlich hängende Last, Schlagloc
 MZ_EXTREM = 800e3      # Nmm, Seitenbiegung extrem (Seitenkraft Vierrad in Kurve)
 
 
+# ---------------------------------------------------------------------------
+# Vierrad: Radlastverlagerung in der Kurve (Issue #5 liefert später echte Werte)
+# ---------------------------------------------------------------------------
+SPUR = 700.0          # mm, Abstand der Stränge
+H_SP_VIERRAD = 800.0  # mm, Schwerpunkthöhe des ganzen Fahrzeugs (Annahme)
+AY_DAUER = 0.3        # g, häufige Kurvenfahrt, links und rechts im Wechsel
+AY_EXTREM = 0.6       # g, nahe der Kippgrenze
+# Querträger am Sitzmodul: vorn starr, hinten Drehgelenk (NORM 8)
+X_QT = (L_FRONT + 50, L_FRONT + L_SITZ - 50)
+
+
+def vierrad_kurve(cfg, xs, ay):
+    """Zusatzmoment am Flansch xs im kurvenäußeren Strang durch Radlastverlagerung.
+    Die Zusatzkraft kommt über die beiden Querträger je zur Hälfte ins Sitzmodul."""
+    m_ges = 2 * sum(m for m, x, h in cfg["masses"])
+    dF = m_ges * G * ay * H_SP_VIERRAD / SPUR
+    L = cfg["L"]
+    Rr = sum(dF / 2 * x for x in X_QT) / L
+    M = Rr * (L - xs) - sum(dF / 2 * (x - xs) for x in X_QT if x > xs)
+    return M, dF
+
+
 def main():
     out = []
     p = out.append
@@ -265,6 +287,19 @@ def main():
     # --- Welcher Rohrabstand/Flanschhöhe wäre fürs Tridem nötig?
     M1_tri = max(abs(section_loads(c, xs, 1.0)[0]) for c in CONFIGS if c["name"] == "Tridem" for xs in c["flanges"])
     W_req = 2 * LF_DAUER_AMPL * M1_tri / (DS_D / GAMMA_MF)
+    vs = [c for c in CONFIGS if c["name"] == "Vierrad-Strang"][0]
+    p("=== Vierrad, kurvenäußerer Strang (Radlastverlagerung, Querträger am Sitzmodul) ===")
+    for xs in vs["flanges"]:
+        M1 = section_loads(vs, xs, 1.0)[0]
+        Mt, dF = vierrad_kurve(vs, xs, AY_DAUER)
+        Mte, dFe = vierrad_kurve(vs, xs, AY_EXTREM)
+        dM = 2 * LF_DAUER_AMPL * M1 + 2 * Mt   # ±0,5 g plus Kurve links/rechts
+        util = dM / sec["W"] / (DS_D / GAMMA_MF)
+        p(f"Flansch x={xs:.0f}: Zusatzlast {dF:.0f} N bei {AY_DAUER} g -> Zusatzmoment {Mt/1e3:.0f} Nm; "
+          f"Schwingbreite {dM/1e3:.0f} Nm, Ausnutzung Naht {util*100:.0f} %; "
+          f"extrem {AY_EXTREM} g + 1 g: {(M1+Mte)/1e3:.0f} Nm")
+    p("")
+
     s32 = box_section(42.4, 3.2)
     p(f"Tridem mit Sitzmodulen aus 42,4x3,2 (gleicher Flansch): W = {s32['W']:.0f} mm³, "
       f"Ausnutzung Naht {2*LF_DAUER_AMPL*M1_tri/s32['W']/(DS_D/GAMMA_MF)*100:.0f} %")

@@ -2,6 +2,23 @@
 
 > **Erster Entwurf, ungeprüft.** Alle Maße sind Startwerte. Nicht bauen und fahren.
 
+## Solo-Rad v0.1
+
+![Solo-Rad v0.1](../docs/solorad-v0.1.png)
+
+Das erste Ziel ist ein Solo-Rad (Front + Sitzmodul + Heck), das später mit einem zweiten zum Vierrad gekoppelt wird.
+Geometrie, Kettenführung und Gewicht: [docs/berechnung/solorad-geometrie.md](../docs/berechnung/solorad-geometrie.md).
+
+| Datei | Inhalt |
+|---|---|
+| [solorad.py](solorad.py) | Setzt die drei Module zusammen, prüft Kette und Laufräder auf Kollision, gibt Masse und Geometrie aus |
+| [frontmodul.py](frontmodul.py) | Frontmodul: Steuerrohr 1 1/8 Zoll zwischen Seitenblechen 5 mm, Kasten bis zum Flansch |
+| [heckmodul.py](heckmodul.py) | Heck: je Seite 2 Rohre neben dem Hinterrad, geteilte Endplatten, Ausfallplatten, tauschbare Ausfallenden |
+| [export/solorad.step](export/solorad.step), [frontmodul.step](export/frontmodul.step), [heckmodul.step](export/heckmodul.step) | STEP für FreeCAD |
+| export/*_heck.dxf, seitenblech_front.dxf | Laserkonturen |
+
+Neu erzeugen: `cd cad && python3 sitzmodul.py && python3 frontmodul.py && python3 heckmodul.py && python3 solorad.py`
+
 ## Sitzmodul v0.1 (Issue #2)
 
 ![Sitzmodul v0.1](../docs/sitzmodul-v0.1.png)
@@ -18,7 +35,7 @@ Neu erzeugen:
 
 ```
 pip install cadquery
-python3 cad/sitzmodul.py
+cd cad && python3 sitzmodul.py
 ```
 
 Das Skript gibt dabei eine Massenliste aus. Stand v0.1: rund 9,5 kg (Duplex, ohne Schrauben).

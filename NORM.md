@@ -64,7 +64,9 @@ Verbindet Front, Sitzmodul, Lademodul und Heck.
   - Flanschplatte 110 × 220 × 8 mm, Duplex 1.4462, Taille 60 mm breit zwischen z = −55 und +55
   - 4 × M8 A4-80 (ISO 4762, Scheibe, Mutter) bei (±40, ±90) mm um die Flanschmitte, Durchgangsloch Ø 9, 24 Nm mit Montagepaste
   - 2 Passstifte Ø 8 m6 bei (0, ±40). Nach hinten zeigende Flansche tragen die Stifte, nach vorn zeigende haben Bohrung (oben) und Langloch (unten)
-  - Kabeldurchführung Ø 25 in der Mitte, Flanschmitte 330 mm über Boden
+  - Kabeldurchführung Ø 25 in der Mitte, Flanschmitte 345 mm über Boden
+  - Freihaltezone Kette: In der Taille (|y| = 30 bis 55, z = −45 bis +33) hat kein Modul Material, dort läuft der obere Kettenstrang durch ([solorad-geometrie.md](docs/berechnung/solorad-geometrie.md))
+  - Ein Flansch darf außerhalb der Normkontur größer sein (z. B. Heck), die Normkontur selbst bleibt eben und frei
   - Freihaltezonen: Ø 20 um jede Schraube plus Ø 20 × 120 mm Schlüsselraum dahinter, Ø 14 um jeden Stift
 - **OFFEN:** Bestätigung der Werte oben durch FEM und Versuch.
 - **FEST:** Der Flansch wird für die größte Konfiguration ausgelegt, die je gebaut werden soll. Er lässt sich nachträglich nicht verstärken.

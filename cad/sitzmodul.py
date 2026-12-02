@@ -19,7 +19,8 @@ In FreeCAD: Datei > Importieren > sitzmodul.step. Das Skript läuft auch im
 FreeCAD-Python, wenn dort CadQuery installiert ist (CadQuery-Workbench).
 
 Koordinaten: x längs nach hinten, 0 = Vorderseite Flansch vorn.
-y quer (links positiv), z nach oben, 0 = Flanschmitte (STARTWERT: 330 mm über Boden).
+y quer (links positiv), z nach oben, 0 = Flanschmitte (STARTWERT: 345 mm über Boden,
+so läuft die Kette durch die Flanschtaille, siehe docs/berechnung/solorad-geometrie.md).
 """
 
 from math import tan, sin, cos, radians
@@ -74,26 +75,31 @@ def x_sattelrohr(z):
 # ---------------------------------------------------------------------------
 # Flachteile, jeweils flach in der XY-Ebene erzeugt (für DXF), dann platziert
 # ---------------------------------------------------------------------------
-def flansch_flach(hinten: bool):
-    """Flanschplatte flach: u = y, v = z, Dicke in +Z."""
+def flansch_flach(hinten: bool, ohren=()):
+    """Flanschplatte flach: u = y, v = z, Dicke in +Z.
+    ohren: zusätzliche Rechtecke (y0, y1, z0, z1) außerhalb der Normkontur, z. B. am Heck
+    für weiter außen liegende Rohre. Die Normkontur selbst bleibt immer gleich."""
     b, h, t = P["fl_b"], P["fl_h"], P["fl_t"]
     tb, th = P["fl_taille_b"], P["fl_taille_h"]
     w = cq.Workplane("XY").rect(b, h).extrude(t)
-    # Taille seitlich ausschneiden
+    # Taille seitlich ausschneiden (hier läuft die Kette durch, Kettenlinie 47 bis 50 mm)
     for s in (1, -1):
         w = w.cut(cq.Workplane("XY").center(s * (tb / 2 + (b - tb) / 4 + 1), 0)
                   .rect((b - tb) / 2 + 2, th).extrude(t))
+    for y0, y1, z0, z1 in ohren:
+        w = w.union(cq.Workplane("XY").center((y0 + y1) / 2, (z0 + z1) / 2)
+                    .rect(abs(y1 - y0), abs(z1 - z0)).extrude(t))
     w = w.edges("|Z").fillet(P["fl_r"])
     # Schraubenlöcher
     pts = [(sy * P["bolt_y"], sz * P["bolt_z"]) for sy in (1, -1) for sz in (1, -1)]
-    w = w.faces(">Z").workplane(origin=(0, 0, t)).pushPoints(pts).hole(P["bolt_hole"])
+    w = w.copyWorkplane(cq.Workplane("XY", origin=(0, 0, t))).pushPoints(pts).hole(P["bolt_hole"])
     # Kabeldurchführung
-    w = w.faces(">Z").workplane(origin=(0, 0, t)).hole(P["kabel_d"])
+    w = w.copyWorkplane(cq.Workplane("XY", origin=(0, 0, t))).hole(P["kabel_d"])
     # Passstifte: hinten 2 Bohrungen für eingepresste Stifte,
     # vorn 1 Bohrung (z = +40) und 1 Langloch in z-Richtung (z = -40)
-    w = w.faces(">Z").workplane(origin=(0, 0, t)).center(0, P["pin_z"]).hole(P["pin_d"])
+    w = w.copyWorkplane(cq.Workplane("XY", origin=(0, 0, t))).center(0, P["pin_z"]).hole(P["pin_d"])
     if hinten:
-        w = w.faces(">Z").workplane(origin=(0, 0, t)).center(0, -P["pin_z"]).hole(P["pin_d"])
+        w = w.copyWorkplane(cq.Workplane("XY", origin=(0, 0, t))).center(0, -P["pin_z"]).hole(P["pin_d"])
     else:
         w = w.cut(cq.Workplane("XY").center(0, -P["pin_z"])
                   .slot2D(P["pin_slot"], P["pin_d"], angle=90).extrude(t))
@@ -112,7 +118,7 @@ def seitenblech_flach():
            (x0, e)]
     w = cq.Workplane("XY").polyline(pts).close().extrude(t)
     # Tretlagergehäuse
-    w = w.faces(">Z").workplane(origin=(0, 0, t)).center(P["tl_x"], P["tl_z"]).hole(P["tl_d"] + 0.4)
+    w = w.copyWorkplane(cq.Workplane("XY", origin=(0, 0, t))).center(P["tl_x"], P["tl_z"]).hole(P["tl_d"] + 0.4)
     # Erleichterungsfenster (Abstand 40 mm zu Flanschen, Tretlager und Turm)
     if P["sb_fenster"]:
         hz = 2 * (e - P["rohr_d"] / 2 - 14)  # Steg oben/unten zum Rohr
@@ -124,8 +130,29 @@ def seitenblech_flach():
                           .rect(b - a, hz).extrude(t).edges("|Z").fillet(min(15, hz / 2 - 1)))
     # Entwässerung unten an beiden Enden
     for xx in (x0 + 15, x1 - 15):
-        w = w.faces(">Z").workplane(origin=(0, 0, t)).center(xx, -e + 8).hole(6)
+        w = w.copyWorkplane(cq.Workplane("XY", origin=(0, 0, t))).center(xx, -e + 8).hole(6)
     return w
+
+
+def stelle_flansch(w, x):
+    """Flach erzeugte Flanschplatte (u=y, v=z, Dicke z) in die Ebene YZ legen, Dicke in +x."""
+    return w.rotate((0, 0, 0), (1, 1, 1), 120).translate((x, 0, 0))
+
+
+def passstifte(x_flansch_innen):
+    """2 Stifte ISO 2338 Ø8 x 16 in einem nach hinten zeigenden Flansch, 7 mm überstehend."""
+    st = None
+    for sz in (1, -1):
+        s = cq.Workplane("YZ").center(0, sz * P["pin_z"]).circle(P["pin_d"] / 2).extrude(16) \
+            .translate((x_flansch_innen - 1, 0, 0))
+        st = s if st is None else st.union(s)
+    return st
+
+
+def stelle_seitenblech(sb, y_innen, t):
+    """Flach erzeugtes Blech (u=x, v=z) in die Ebene XZ legen, Dicke von y_innen nach außen."""
+    w = sb.rotate((0, 0, 0), (1, 0, 0), 90)  # Dicke jetzt in -y
+    return w.translate((0, y_innen + t, 0)) if y_innen > 0 else w.translate((0, y_innen, 0))
 
 
 def lochleiste_flach():
@@ -148,21 +175,10 @@ def baugruppe():
     r = P["rohr_d"] / 2
     teile = {}
 
-    # Flansche: flach (u=y, v=z, Dicke z) -> Ebene YZ, Dicke in +x
-    def stelle_flansch(w, x):
-        # flach: (u,v,w) -> Welt: (x+w, u, v)
-        return w.rotate((0, 0, 0), (1, 1, 1), 120).translate((x, 0, 0))
-
     teile["flansch_vorn"] = stelle_flansch(flansch_flach(False), 0)
     teile["flansch_hinten"] = stelle_flansch(flansch_flach(True), L - ft)
 
-    # Passstifte hinten (ISO 2338 Ø8 x 16, 9 mm eingepresst, 7 mm überstehend)
-    stifte = None
-    for sz in (1, -1):
-        s = cq.Workplane("YZ").center(0, sz * P["pin_z"]).circle(P["pin_d"] / 2).extrude(16) \
-            .translate((L - ft - 1, 0, 0))
-        stifte = s if stifte is None else stifte.union(s)
-    teile["passstifte"] = stifte
+    teile["passstifte"] = passstifte(L - ft)
 
     # Hauptrohre
     for name, z in (("oberrohr", e), ("unterrohr", -e)):
@@ -172,9 +188,8 @@ def baugruppe():
     # Seitenbleche: flach (u=x, v=z, Dicke z) -> Ebene XZ bei y = r ... r+t
     sb = seitenblech_flach()
     # (u,v,w) -> (u, w, v): Drehung um x um +90° bildet (x,y,z)->(x,-z,y)
-    sb_w = sb.rotate((0, 0, 0), (1, 0, 0), 90)            # Dicke jetzt in -y
-    teile["seitenblech_links"] = sb_w.translate((0, r + P["sb_t"], 0))
-    teile["seitenblech_rechts"] = sb_w.translate((0, -r, 0))
+    teile["seitenblech_links"] = stelle_seitenblech(sb, r, P["sb_t"])
+    teile["seitenblech_rechts"] = stelle_seitenblech(sb, -r, P["sb_t"])
 
     # Tretlagergehäuse quer
     teile["tretlagergehaeuse"] = cq.Workplane("XZ").center(P["tl_x"], P["tl_z"]) \

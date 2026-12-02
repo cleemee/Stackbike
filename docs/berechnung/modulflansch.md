@@ -22,8 +22,8 @@ Wer eine Annahme ändert, ändert sie im Skript und lässt es neu laufen.
 | Anzugsmoment | 24 Nm mit Montagepaste (μ ≈ 0,12); trocken nie | OFFEN |
 | Passstifte | 2 × Ø 8 m6 (ISO 2338 A1) bei (0, ±40) | Durchmesser OFFEN |
 | Kabeldurchführung | Ø 25 in Flanschmitte | neu |
-| Flanschmitte über Boden | 330 mm | neu |
-| Auslegungsfall Dauer | Tandem und Lastenrad mit Standardrohr, Ausnutzung ca. 80 % | Tridem |
+| Flanschmitte über Boden | 345 mm (Kette läuft durch die Taille) | neu |
+| Auslegungsfall Dauer | Vierrad in der Kurve (87 %), Tandem und Lastenrad (ca. 75 %) mit Standardrohr | Tridem |
 | Tridem | nur mit Sitzmodulen aus 42,4 × 3,2 und gestrahlten Flanschflächen | |
 
 Die Tridem-Frage ist entschieden, siehe Abschnitt 8 und E13.
@@ -33,8 +33,8 @@ Die Tridem-Frage ist entschieden, siehe Abschnitt 8 und E13.
 Gerechnet wird ein ebenes Modell: Fahrrad als Balken auf zwei Rädern, Fahrer und Ladung als Punktmassen.
 Am Flansch interessieren Biegemoment um die Querachse, Querkraft, Torsion und Seitenbiegung.
 
-**Geometrie (STARTWERTE):** Vorderachse bis erster Flansch 550 mm, Sitzmodul 600 mm, Lademodul 800 mm,
-letzter Flansch bis Hinterachse 450 mm. Flanschmitte 330 mm über Boden.
+**Geometrie (STARTWERTE):** Vorderachse bis erster Flansch 450 mm, Sitzmodul 600 mm, Lademodul 800 mm,
+letzter Flansch bis Hinterachse 450 mm. Flanschmitte 345 mm über Boden (siehe [solorad-geometrie.md](solorad-geometrie.md)).
 
 **Massen:** Fahrer 100 kg (wie ISO 4210), Schwerpunkt 1,0 m hoch, in Sitzmodulmitte.
 Lastenrad mit 100 kg Ladung. 20 kg Gepäck am Heck in jeder Konfiguration. Vierrad-Strang mit 50 kg
@@ -60,13 +60,18 @@ und die Ausnutzung gegen die zulässige Schwingbreite (21,8 MPa, siehe Abschnitt
 
 | Konfiguration | Flansch bei x | M 1 g | M 3 g | M Bremse | Δσ Naht | Ausnutzung |
 |---|---|---|---|---|---|---|
-| Solo | 550 | 278 | 833 | 243 | 5,7 | 26 % |
-| Solo | 1150 | 257 | 771 | 69 | 5,3 | 24 % |
-| Lastenrad | 1350 | 872 | 2617 | 846 | 18,1 | **83 %** |
-| Tandem | 1150 | 828 | 2483 | 607 | 17,1 | **78 %** |
-| Tridem | 1150 | 1405 | 4216 | 1065 | 29,1 | **133 %** |
-| Tridem | 1750 | 1372 | 4115 | 1045 | 28,4 | **130 %** |
-| Vierrad-Strang | 1150 | 363 | 1088 | 173 | 7,5 | 34 % |
+| Solo | 450 | 242 | 727 | 157 | 5,0 | 23 % |
+| Solo | 1050 | 242 | 726 | 36 | 5,0 | 23 % |
+| Vierrad-Strang, geradeaus | 1050 | 345 | 1035 | 128 | 7,1 | 33 % |
+| **Vierrad-Strang, kurvenäußerer, 0,3 g** | 1050 | | | | | **87 %** |
+| Lastenrad | 1250 | 828 | 2484 | 765 | 17,1 | 79 % |
+| Tandem | 1050 | 778 | 2333 | 509 | 16,1 | 74 % |
+| Tridem | 1050 | 1314 | 3941 | 900 | 27,2 | 125 % |
+
+Beim Vierrad kommt in der Kurve zusätzliche Last über die Querträger in den kurvenäußeren Strang
+(Radlastverlagerung, 0,3 g, Schwerpunkt 0,8 m, Spur 0,7 m: 1270 N). Links- und Rechtskurven wechseln sich ab,
+die Schwingbreite ist deshalb doppelt so groß. **Damit ist das Vierrad, nicht das Tandem, der bemessende Fall
+für das Sitzmodul mit Standardrohr.** Werte für Schwerpunkt und Kurvenbeschleunigung kommen später aus Issue #5.
 
 Die vollständige Tabelle mit allen Flanschen gibt das Skript aus. Das Tridem hat in der Mitte fast
 das doppelte Moment eines Tandems, weil drei Fahrer auf einem langen Balken sitzen.
@@ -116,7 +121,7 @@ Was der Kasten fürs Tridem bräuchte (W ≥ 64 400 mm³):
 | **42,4 × 3,2** | **± 75 mm** | **220 mm, also der vorgeschlagene Flansch** |
 | 48,3 × 2,6 | ± 85 mm | ca. 245 mm |
 
-Mit 200 mm Flanschhöhe (Rohre bei ± 65) lägen Lastenrad und Tandem bei 103 % und 98 %. Deshalb der Vorschlag 220 mm.
+Mit 200 mm Flanschhöhe (Rohre bei ± 65) lägen Lastenrad und Tandem bei rund 100 %, das Vierrad in der Kurve darüber. Deshalb 220 mm.
 
 ## 5. Blechstärke
 
@@ -162,7 +167,7 @@ Die Trennfläche nach dem Schweißen prüfen und bei Bedarf planschleifen. Eine 
 
 ## 7. Was dabei herauskommt, und was nicht passt
 
-- Das parametrische Modell [cad/sitzmodul.py](../../cad/sitzmodul.py) wiegt mit diesen Werten **rund 9,5 kg** (Sitzmodul allein,
+- Das parametrische Modell [cad/sitzmodul.py](../../cad/sitzmodul.py) wiegt mit diesen Werten **rund 9,5 kg** (Sitzmodul allein; ganzer Solo-Rahmen 23,7 kg, siehe [solorad-geometrie.md](solorad-geometrie.md);
   Duplex, ohne Schrauben). Davon Flansche 2,2 kg, Seitenbleche 4,0 kg, Rohre 2,8 kg.
   **Das Gewichtsziel 4 bis 6 kg pro Strang (NORM 6) ist damit klar verfehlt.**
   Hebel: größere Fenster in den Seitenblechen, Seitenbleche nur nahe den Flanschen, Flansch 5 mm statt 8 mm.
