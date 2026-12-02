@@ -60,7 +60,13 @@ Verbindet Front, Sitzmodul, Lademodul und Heck.
 - **FEST:** Senkrechte, ebene Platte. Jedes Rohr endet gerade abgesägt an einer Flanschplatte. Rohre werden nie direkt aufeinander geschweißt.
 - **FEST:** 4 Schrauben möglichst weit außen, dazu 2 Passstifte für die Lage.
 - **STARTWERT:** Flanschhöhe 150 bis 200 mm. Je weiter die Schrauben auseinanderliegen, desto kleiner die Kraft pro Schraube aus dem Biegemoment.
-- **OFFEN:** Lochbild mit Maßen, Schraubengröße (M8 oder M10), Blechstärke, Passstift-Durchmesser.
+- **STARTWERT v0.2, Vorschlag aus der Überschlagsrechnung** ([docs/berechnung/modulflansch.md](docs/berechnung/modulflansch.md), ungeprüft):
+  - Flanschplatte 110 × 220 × 8 mm, Duplex 1.4462, Taille 60 mm breit zwischen z = −55 und +55
+  - 4 × M8 A4-80 (ISO 4762, Scheibe, Mutter) bei (±40, ±90) mm um die Flanschmitte, Durchgangsloch Ø 9, 24 Nm mit Montagepaste
+  - 2 Passstifte Ø 8 m6 bei (0, ±40). Nach hinten zeigende Flansche tragen die Stifte, nach vorn zeigende haben Bohrung (oben) und Langloch (unten)
+  - Kabeldurchführung Ø 25 in der Mitte, Flanschmitte 330 mm über Boden
+  - Freihaltezonen: Ø 20 um jede Schraube plus Ø 20 × 120 mm Schlüsselraum dahinter, Ø 14 um jeden Stift
+- **OFFEN:** Bestätigung der Werte oben durch FEM und Versuch; Tridem im selben Flansch nur mit dickwandigen Sitzmodulen (siehe Rechnung, Abschnitt 8).
 - **FEST:** Der Flansch wird für die größte Konfiguration ausgelegt, die je gebaut werden soll. Er lässt sich nachträglich nicht verstärken.
 
 ### 4.2 Seitliches Lochbild am Sitzmodul
