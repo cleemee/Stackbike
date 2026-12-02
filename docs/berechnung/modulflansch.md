@@ -26,7 +26,7 @@ Wer eine Annahme ändert, ändert sie im Skript und lässt es neu laufen.
 | Auslegungsfall Dauer | Tandem und Lastenrad mit Standardrohr, Ausnutzung ca. 80 % | Tridem |
 | Tridem | nur mit Sitzmodulen aus 42,4 × 3,2 und gestrahlten Flanschflächen | |
 
-Die Tridem-Frage ist eine Entscheidung und liegt bei der Projektleitung (siehe unten, "Offene Entscheidung").
+Die Tridem-Frage ist entschieden, siehe Abschnitt 8 und E13.
 
 ## 1. Lastannahmen
 
@@ -169,11 +169,10 @@ Die Trennfläche nach dem Schweißen prüfen und bei Bedarf planschleifen. Eine 
   Jeder Hebel kostet Steifigkeit oder Dauerfestigkeit und muss nachgerechnet werden.
 - Das Tridem passt nicht in denselben Kasten wie Solo und Tandem.
 
-## 8. Offene Entscheidung
+## 8. Entscheidung
 
-**Wie hoch wird der Flansch, und gehört das Tridem dazu?** Vorgeschlagen ist 220 mm; das Tridem bekommt
-dickwandige Sitzmodule (42,4 × 3,2), aber denselben Flansch. Alternativen: 200 mm ohne Tridem, oder 260 mm
-mit Tridem aus Standardrohr (dann wird auch jedes Solo-Rad größer und schwerer).
+Entschieden am 2. Dezember 2026 ([E13](../../ENTSCHEIDUNGEN.md)): **Flansch 220 mm**, das Tridem bekommt dickwandige
+Sitzmodule (42,4 × 3,2) und gestrahlte Flanschflächen, aber denselben Flansch.
 
 ## 9. Was noch fehlt
 

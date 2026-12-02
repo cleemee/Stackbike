@@ -75,3 +75,13 @@ Was festgelegt wurde und warum. Neue Entscheidungen unten anhängen, alte nicht 
 **Entscheidung:** Pläne unter CERN-OHL-S, der Name bleibt geschützt. Die erste Kampagne verkauft Laserteile, Rohre und Pläne, kein fertiges E-Bike.
 
 **Warum:** Wer ein fertiges Elektrofahrzeug verkauft, braucht Konformitätsprüfungen für Rahmen, Elektrik und Akku. Ein Bausatz aus Rahmenteilen hat eine viel niedrigere Einstiegshürde und passt zur Selbstbau-Zielgruppe. Ein selbst entwickelter Akku kommt aus demselben Grund frühestens später.
+
+## E13: Flansch 220 mm hoch, Tridem nur mit dickwandigen Sitzmodulen
+
+**Entscheidung (2. Dezember 2026):** Der Modulflansch wird 220 mm hoch (Vorschlag 110 × 220 × 8 mm, 4 × M8). Ausgelegt ist er dauerfest für Solo, Lastenrad, Tandem und Vierrad mit Standardrohr 42,4 × 2. Ein Tridem nutzt denselben Flansch, braucht aber Sitzmodule aus 42,4 × 3,2 und gestrahlte Flanschflächen.
+
+**Warum:** Laut [Überschlagsrechnung](docs/berechnung/modulflansch.md) ist die Ermüdung der Naht Rohr/Flansch die Engstelle. Mit 200 mm lägen Tandem und Lastenrad an der Grenze, mit 260 mm würde jedes Modul größer und schwerer, nur damit das seltene Tridem passt. So bleibt die Schnittstelle kompakt, und nur wer ein Tridem baut, zahlt mit Gewicht (passt zu E6).
+
+**Verworfen:** 200 mm ohne Tridem, 260 mm mit Tridem aus Standardrohr.
+
+**Ersetzt:** Startwert Flanschhöhe 150 bis 200 mm in NORM 4.1. Die Einzelmaße bleiben STARTWERTE, bis FEM und Versuch sie bestätigen.
