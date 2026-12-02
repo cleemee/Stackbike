@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-Stackbike Frontmodul v0.2, parametrisches Modell
+Stackbike Frontmodul v0.3, parametrisches Modell
 
 ACHTUNG: Erster Entwurf, ungeprüft. Alle Maße sind Startwerte. Nicht bauen und fahren.
 
 v0.2: wie ein klassischer Fahrradrahmen aus Rundrohr. Steuerrohr 1 1/8 Zoll gerade
-(NORM 5), Ober- und Unterrohr 42,4 x 3,2 vom Steuerrohr (ausgeklinkt) zum Modulflansch.
+(NORM 5) in Steuerrohr 60,3 x 5 mit EC49-Schalen, Ober- und Unterrohr 48,3 x 4,0 vom
+Steuerrohr (ausgeklinkt) zum Modulflansch.
 
 Koordinaten: x längs nach hinten, 0 = Vorderachse. z = 0 Flanschmitte (345 mm über Boden).
 Erzeugt cad/export/frontmodul.step.
@@ -25,7 +26,7 @@ F = dict(
     vorlauf=40.0,       # Gabelvorbiegung (Offset)
     einbauhoehe=340.0,  # Gabel Achse bis Krone, 20 Zoll
     steuersatz_unten=15.0,
-    st_l=120.0, st_d=42.4, st_t=5.0,  # Steuerrohr aus 42,4 x 5, innen auf 34,0 ausgedreht (EC34, OFFEN)
+    st_l=120.0, st_d=60.3, st_t=5.0,  # Steuerrohr 60,3 x 5, innen auf 49,6 für EC49-Schalen, Gabel 1 1/8 gerade
     oberrohr_an=0.75,   # Oberrohr trifft das Steuerrohr bei 75 % seiner Länge
     unterrohr_an=0.2,   # Unterrohr bei 20 %
 )
@@ -52,10 +53,10 @@ def baugruppe():
     teile["passstifte"] = passstifte(L - ft)
     u, o, d = steuerrohr_punkte()
     st0, st1 = (u[0], 0.0, u[1]), (o[0], 0.0, o[1])
-    st_voll = R.voll(st0, st1, "42,4x5,0", 40)
+    st_voll = R.voll(st0, st1, "60,3x5,0", 40)
     st = cq.Workplane("XY").add(cq.Solid.makeCylinder(
-        21.2, F["st_l"], cq.Vector(*st0), cq.Vector(d[0], 0, d[1])).cut(
-        cq.Solid.makeCylinder(17.0, F["st_l"], cq.Vector(*st0), cq.Vector(d[0], 0, d[1]))))
+        F["st_d"] / 2, F["st_l"], cq.Vector(*st0), cq.Vector(d[0], 0, d[1])).cut(
+        cq.Solid.makeCylinder(49.6 / 2, F["st_l"], cq.Vector(*st0), cq.Vector(d[0], 0, d[1]))))
     teile["steuerrohr"] = st
     hinten = R.halbraum_x(L - ft, +1)
 
@@ -70,7 +71,7 @@ def baugruppe():
 def main():
     OUT.mkdir(exist_ok=True)
     teile, sb = baugruppe()
-    asm = cq.Assembly(name="frontmodul_v0_2")
+    asm = cq.Assembly(name="frontmodul_v0_3")
     ges = 0.0
     for n, w in teile.items():
         m = w.val().Volume() * RHO

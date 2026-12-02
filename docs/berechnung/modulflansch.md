@@ -24,8 +24,9 @@ Wer eine Annahme ändert, ändert sie im Skript und lässt es neu laufen.
 | Kabeldurchführung | Ø 25 in Flanschmitte | neu |
 | Flanschmitte über Boden | 345 mm (Kette läuft durch die Taille) | neu |
 | Auslegungsfall Dauer | Vierrad in der Kurve (87 %), Tandem und Lastenrad (ca. 75 %) mit Standardrohr | Tridem |
-| Gurtrohre am Flansch | 42,4 × 3,2, Rohrrahmen ohne Seitenbleche (v0.2, E14) | |
-| Tridem | nur mit Sitzmodulen aus 48,3 × 4,0 und gestrahlten Flanschflächen | |
+| Gurtrohre am Flansch | 48,3 × 4,0, Rohrrahmen (v0.3, E14, E15) | |
+| Ziel | jede Flanschnaht höchstens 70 % der zulässigen Dauerschwingbreite (E15) | |
+| Tridem | 91 %, also dauerfest, aber ohne die Reserve aus E15; gestrahlte Flanschflächen | |
 
 Die Tridem-Frage ist entschieden, siehe Abschnitt 8 und E13.
 
@@ -57,17 +58,17 @@ Dauerfestigkeit). Gemessene Lastkollektive von Lastenrädern würden hier am mei
 ## 2. Schnittlasten
 
 Moment in Nm bei 1 g, Bordstein 3 g und Vollbremsung, dazu die Spannungsschwingbreite an der Naht Rohr/Flansch
-und die Ausnutzung gegen die zulässige Schwingbreite (21,8 MPa, siehe Abschnitt 4).
+und die Ausnutzung gegen die zulässige Schwingbreite (21,8 MPa, siehe Abschnitt 4), mit Gurtrohren 48,3 × 4,0 (v0.3).
 
 | Konfiguration | Flansch bei x | M 1 g | M 3 g | M Bremse | Δσ Naht | Ausnutzung |
 |---|---|---|---|---|---|---|
-| Solo | 450 | 242 | 727 | 157 | 5,0 | 23 % |
-| Solo | 1050 | 242 | 726 | 36 | 5,0 | 23 % |
-| Vierrad-Strang, geradeaus | 1050 | 345 | 1035 | 128 | 7,1 | 33 % |
-| **Vierrad-Strang, kurvenäußerer, 0,3 g** | 1050 | | | | | **87 %** |
-| Lastenrad | 1250 | 828 | 2484 | 765 | 17,1 | 79 % |
-| Tandem | 1050 | 778 | 2333 | 509 | 16,1 | 74 % |
-| Tridem | 1050 | 1314 | 3941 | 900 | 27,2 | 125 % |
+| Solo | 450 | 242 | 727 | 157 | 3,7 | 17 % |
+| Solo | 1050 | 242 | 726 | 36 | 3,7 | 17 % |
+| Vierrad-Strang, geradeaus | 1050 | 345 | 1035 | 128 | 5,2 | 24 % |
+| **Vierrad-Strang, kurvenäußerer, 0,3 g** | 1050 | | | | | **64 %** |
+| Lastenrad | 1250 | 828 | 2484 | 765 | 12,6 | 58 % |
+| Tandem | 1050 | 778 | 2333 | 509 | 11,8 | 54 % |
+| Tridem | 1050 | 1314 | 3941 | 900 | 19,9 | 91 % |
 
 Beim Vierrad kommt in der Kurve zusätzliche Last über die Querträger in den kurvenäußeren Strang
 (Radlastverlagerung, 0,3 g, Schwerpunkt 0,8 m, Spur 0,7 m: 1270 N). Links- und Rechtskurven wechseln sich ab,
@@ -111,28 +112,29 @@ Das ist die eigentliche Engstelle, nicht die Schraube.
 - **zulässige Schwingbreite 21,8 MPa**
 - Nach NORM 6 hängt das kaum von der Stahlsorte ab. Lean-Duplex hilft hier nicht.
 
-Querschnitt am Flansch (Rohrrahmen v0.2, E14): 2 Rohre **42,4 × 3,2** übereinander bei z = ± 75 mm, keine
-Seitenbleche: W = 47 700 mm³. (v0.1 hatte 42,4 × 2 plus 2 Seitenbleche 3 mm mit fast demselben W, war aber schwerer.)
-Am Heck tragen 4 Streben 26,9 × 2,6 (z = +60 und −75): W = 45 400 mm³, Ausnutzung im Vierrad 92 %.
+Querschnitt am Flansch (Rohrrahmen v0.3, E14, E15): 2 Rohre **48,3 × 4,0** übereinander bei z = ± 75 mm:
+W = 65 900 mm³. Am Heck tragen 4 Streben 26,9 × 2,6 (z = +85 und −90): W = 60 800 mm³.
 
-Was das Tridem in der Mitte bräuchte (W ≥ 60 200 mm³):
-
-| Rohr | Rohrabstand | Flanschhöhe |
+| Fall (größte Ausnutzung) | Sitzmodul/Front | Heck |
 |---|---|---|
-| 42,4 × 3,2 | ± 95 mm | ca. 260 mm |
-| 48,3 × 3,2 | ± 85 mm | ca. 245 mm |
-| **48,3 × 4,0** | **± 75 mm** | **220 mm, also der beschlossene Flansch** |
+| Solo | 17 % | |
+| Tandem / Lastenrad | 54 % / 58 % | |
+| Vierrad, kurvenäußerer Strang 0,3 g | **64 %** | **69 %** |
+| Tridem | 91 % | |
 
-Mit 200 mm Flanschhöhe (Rohre bei ± 65) lägen Lastenrad und Tandem bei rund 100 %, das Vierrad in der Kurve darüber. Deshalb 220 mm.
+Ziel nach E15: höchstens 70 %. Alle Standardfälle außer dem Tridem halten das ein.
+
+Mit einem 200 mm hohen Flansch rücken die Rohre zusammen, und die Reserve geht verloren. Deshalb 220 mm (E13).
+Für das Tridem mit 70 % bräuchte es W ≥ 86 000 mm³; das geht mit Rundrohr innerhalb dieses Flanschs nicht.
 
 ## 5. Blechstärke
 
-T-Stummel-Modell nach EN 1993-1-8, Versagensmodus 1, Abstand Schraube bis Nahtfuß m = 18,5 mm, wirksame Länge 50 mm:
+T-Stummel-Modell nach EN 1993-1-8, Versagensmodus 1, Abstand Schraube bis Nahtfuß m = 15,6 mm, wirksame Länge 50 mm:
 
 | Blech | Tragfähigkeit | Ausnutzung im Extremfall |
 |---|---|---|
-| 5 mm | 28,2 kN | 63 % |
-| **8 mm** | 72,3 kN | 24 % |
+| 5 mm | 33,6 kN | 50 % |
+| **8 mm** | 85,9 kN | 20 % |
 
 5 mm würde für die Festigkeit reichen. **8 mm** werden trotzdem vorgeschlagen, weil der Flansch steif bleiben muss,
 damit die Fuge nicht klafft und die Naht keine Zusatzbiegung bekommt, und weil beim Schweißen weniger Verzug entsteht.
@@ -169,10 +171,9 @@ Die Trennfläche nach dem Schweißen prüfen und bei Bedarf planschleifen. Eine 
 
 ## 7. Was dabei herauskommt, und was nicht passt
 
-- Als Rohrrahmen (v0.2) wiegt das Sitzmodul **7,3 kg**, der ganze Solo-Rahmen **17,0 kg**
-  (v0.1 mit Seitenblechen: 9,5 und 23,7 kg). Details in [solorad-geometrie.md](solorad-geometrie.md).
-  **Das Gewichtsziel 4 bis 6 kg pro Strang (NORM 6) ist weiter klar verfehlt.** Allein die 4 Flansche wiegen 5,2 kg.
-- Das Tridem braucht in der Mitte dickere Rohre als Solo und Tandem.
+- Der Solo-Rahmen v0.3 wiegt **19,4 kg** (Sitzmodul 8,7 kg). Ein Gewichtsziel gibt es nach E15 nicht mehr.
+  Details in [solorad-geometrie.md](solorad-geometrie.md).
+- Das Tridem bleibt dauerfest, aber ohne die Reserve aus E15.
 - Torsion im Sitzmodul beim Vierrad (starrer Querträger) ist im Rohrfachwerk noch nicht nachgewiesen, siehe solorad-geometrie.md.
 
 ## 8. Entscheidung

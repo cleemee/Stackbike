@@ -10,10 +10,12 @@ import cadquery as cq
 
 # Rundrohre nach EN 10220 / EN 10217-7 (Edelstahl), die im Rahmen vorkommen
 ROHRE = {
-    "42,4x3,2": (42.4, 3.2),   # Gurtrohre an den Flanschen (Dauerfestigkeit der Naht)
+    "48,3x4,0": (48.3, 4.0),   # Gurtrohre an den Flanschen (Naht höchstens 70 % der Dauerfestigkeit, E15)
+    "42,4x3,2": (42.4, 3.2),
     "42,4x2,0": (42.4, 2.0),   # Sattelrohr, Handlaufmaß
     "42,4x5,0": (42.4, 5.0),   # Steuerrohr, innen auf 34,0 ausgedreht
     "60,3x2,9": (60.3, 2.9),   # Tretlagergehäuse (Exzenter-Einsatz)
+    "60,3x5,0": (60.3, 5.0),   # Steuerrohr, innen auf 49,6 für Steuersatzschalen EC49
     "26,9x2,6": (26.9, 2.6),   # Hinterbaustreben
     "26,9x2,0": (26.9, 2.0),   # Diagonalen, Strebenbrücke
 }

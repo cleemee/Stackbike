@@ -95,3 +95,13 @@ Was festgelegt wurde und warum. Neue Entscheidungen unten anhängen, alte nicht 
 **Ersetzt:** In NORM 4.1 den Satz "Rohre werden nie direkt aufeinander geschweißt" (gilt jetzt nur über die Schnittstelle hinweg) und in E7 die Begründung, dass flache Flansche das Ausklinken ersparen; das gilt nur noch am Flansch. In E13 die Rohrgröße fürs Tridem: 48,3 × 4,0 statt 42,4 × 3,2.
 
 **Kosten:** Ausklinken braucht eine Lochsäge mit Lehre oder lasergeschnittene Rohre. Die Gurtrohre an den Flanschen werden 42,4 × 3,2 statt 42,4 × 2, weil die Seitenbleche als Querschnitt fehlen.
+
+## E15: Ein Rahmen für 1000 Jahre: Haltbarkeit vor Gewicht
+
+**Entscheidung (2. Dezember 2026):** Ziel ist ein Rahmen, auf den man 1000 Jahre Garantie geben könnte. Haltbarkeit geht vor Gewicht. Das Gewichtsziel von 4 bis 6 kg pro Strang entfällt. Jede Schweißnaht an einem Modulflansch bleibt im ungünstigsten Standardfall (Solo, Vierrad, Tandem, Lastenrad) bei höchstens 70 % ihrer zulässigen Dauerschwingbreite, also mit Reserve über die Teilsicherheit 1,35 hinaus.
+
+**Warum:** Wunsch der Projektleitung. Stahl ermüdet unterhalb der Dauerfestigkeit nicht (E4), Edelstahl rostet nicht (E5), und alles, was verschleißt, ist angeschraubt (NORM 9). Ein Rahmen, der so gebaut ist, hat keinen eingebauten Grund, je kaputtzugehen. Die Reserve fängt ab, dass die Lastannahmen bisher geschätzt sind.
+
+**Folgen:** Gurtrohre an den Flanschen 48,3 × 4,0 statt 42,4 × 3,2, Steuerrohr 60,3 × 5 mit EC49-Schalen, Hinterbaustreben am Flansch weiter auseinander. Solo-Rahmen 19,4 kg. Das Tridem erreicht die Reserve nicht (91 %); es bleibt rechnerisch dauerfest, aber ohne Reserve. Was sonst noch für 1000 Jahre nötig ist, steht in [docs/haltbarkeit.md](docs/haltbarkeit.md).
+
+**Ersetzt:** Startwert Zielgewicht 4 bis 6 kg in NORM 6. In E13 die Rohrgröße fürs Tridem; das Tridem nutzt jetzt dieselben Sitzmodule.

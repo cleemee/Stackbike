@@ -107,7 +107,7 @@ def tube(D, t):
     return A, I
 
 
-def box_section(D=42.4, t=3.2, e=75.0, t_side=0.0, h_side=None):
+def box_section(D=48.3, t=4.0, e=75.0, t_side=0.0, h_side=None):
     """Zwei Rohre bei z = ±e in y = 0, Seitenbleche tangential (y = ±D/2),
     Höhe h_side (Standard 2e), an den Flansch geschweißt."""
     if h_side is None:
@@ -150,6 +150,7 @@ def preload(s=M8, muG=MU_G, muK=MU_K):
 DS_C = 40.0
 DS_D = 0.737 * DS_C    # Dauerfestigkeit bei 5e6 Lastwechseln (konstante Amplitude)
 GAMMA_MF = 1.35        # sicherheitsrelevant, nicht schadenstolerant
+ZIEL_AUSNUTZUNG = 0.70 # E15: zusätzliche Reserve über γ_Mf hinaus
 FY_ROHR = 450.0        # 1.4162 Rp0.2 (Rohr, Annahme)
 FY_BLECH = 460.0       # 1.4462 Rp0.2 Warmband/Blech
 GAMMA_M = 1.1
@@ -189,7 +190,8 @@ def main():
     out = []
     p = out.append
     sec = box_section()
-    p("=== Querschnitt am Flansch, Rohrrahmen v0.2: 2 Rohre 42,4x3,2 bei z=±75, ohne Seitenbleche ===")
+    p("=== Querschnitt am Flansch, Rohrrahmen v0.3: 2 Rohre 48,3x4,0 bei z=±75 ===")
+    p(f"Ziel E15 (1000-Jahre-Rahmen): Ausnutzung jeder Flanschnaht höchstens {ZIEL_AUSNUTZUNG*100:.0f} %")
     p(f"A = {sec['A']:.0f} mm²,  I = {sec['I']/1e6:.3f}e6 mm⁴,  W = {sec['W']:.0f} mm³")
     p(f"Zulässige Schwingbreite Naht: Δσ_D/γ_Mf = {DS_D:.1f}/{GAMMA_MF} = {DS_D/GAMMA_MF:.1f} MPa")
     p("")
@@ -269,7 +271,7 @@ def main():
     p("")
 
     # --- Flanschblech: T-Stummel, Modus 1 (Fließgelenke mit Abstützung)
-    m = hypot(BOLT_Y, BOLT_Z - 75.0) - 42.4 / 2 - 3.0   # Schraube bis Nahtfuß Rohr
+    m = hypot(BOLT_Y, BOLT_Z - 75.0) - 48.3 / 2 - 3.0   # Schraube bis Nahtfuß Rohr
     l_eff = 50.0
     for t in (5.0, 8.0):
         FRd = 4 * (0.25 * l_eff * t**2 * FY_BLECH / GAMMA_M) / m
@@ -300,15 +302,15 @@ def main():
           f"extrem {AY_EXTREM} g + 1 g: {(M1+Mte)/1e3:.0f} Nm")
     p("")
 
-    # Heck v0.2: 4 Streben 26,9x2,6 bei z = +60 und -75
+    # Heck v0.3: 4 Streben 26,9x2,6 bei z = +85 und -90
     A_s, I_s = tube(26.9, 2.6)
-    zc = (60 - 75) / 2
-    I_h = 4 * I_s + 2 * A_s * ((60 - zc)**2 + (-75 - zc)**2)
-    W_h = I_h / (60 - zc + 26.9 / 2)
+    zc = (85 - 90) / 2
+    I_h = 4 * I_s + 2 * A_s * ((85 - zc)**2 + (-90 - zc)**2)
+    W_h = I_h / (85 - zc + 26.9 / 2)
     M_h = max(abs(section_loads(c, xs, 1.0)[0]) for c in CONFIGS if c["name"] != "Tridem" for xs in c["flanges"][-1:])
     Mt_h = vierrad_kurve(vs, vs["flanges"][-1], AY_DAUER)[0]
     dM_h = 2 * LF_DAUER_AMPL * section_loads(vs, vs["flanges"][-1], 1.0)[0] + 2 * Mt_h
-    p(f"Heckflansch, 4 Streben 26,9x2,6: W = {W_h:.0f} mm³; Vierrad-Kurve Schwingbreite {dM_h/1e3:.0f} Nm -> "
+    p(f"Heckflansch, 4 Streben 26,9x2,6 bei +85/-90: W = {W_h:.0f} mm³; Vierrad-Kurve Schwingbreite {dM_h/1e3:.0f} Nm -> "
       f"Ausnutzung {dM_h/W_h/(DS_D/GAMMA_MF)*100:.0f} %; größtes 1-g-Moment am Heck ohne Tridem {M_h/1e3:.0f} Nm")
     p("")
     s32 = box_section(48.3, 4.0)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Stackbike Heckmodul v0.2, parametrisches Modell
+Stackbike Heckmodul v0.3, parametrisches Modell
 
 ACHTUNG: Erster Entwurf, ungeprüft. Alle Maße sind Startwerte. Nicht bauen und fahren.
 
@@ -28,7 +28,7 @@ H = dict(
     laenge=450.0,        # Flansch-Vorderseite bis Hinterachse
     strebe="26,9x2,6",
     strebe_y=71.5,       # Mitte der Ausfallplatte (135/2 + 8/2)
-    strebe_z_oben=60.0, strebe_z_unten=-75.0,   # am Flansch
+    strebe_z_oben=85.0, strebe_z_unten=-90.0,   # am Flansch, weit auseinander (E15)
     ende_oben=(425.0, -68.0), ende_unten=(420.0, -108.0),  # Strebenenden an der Ausfallplatte (x, z)
     bruecke_x=80.0, bruecke="26,9x2,0",
     ap_t=8.0,            # Ausfallplatte
@@ -38,12 +38,12 @@ H = dict(
 
 
 def flansch_heck():
-    # Ohren schließen an die Taille an. Zwischen den Ohren (z = -46 ... +33) bleibt die
-    # Taille frei, dort läuft der obere Kettenstrang durch (Ritzel bis 32 Zähne).
+    # Ohren verlängern nur die Bänder oben und unten nach außen. Die Taille (z = -55 ... +55)
+    # bleibt ganz frei, dort läuft der obere Kettenstrang durch.
     y0 = PS["fl_taille_b"] / 2
     y1 = H["strebe_y"] + R.ROHRE[H["strebe"]][0] / 2 + 10
-    zo0, zo1 = 33.0, PS["fl_h"] / 2
-    zu0, zu1 = -PS["fl_h"] / 2, -46.0
+    zo0, zo1 = PS["fl_taille_h"] / 2, PS["fl_h"] / 2
+    zu0, zu1 = -PS["fl_h"] / 2, -PS["fl_taille_h"] / 2
     ohren = [(s * y0, s * y1, zo0, zo1) for s in (1, -1)] + [(s * y0, s * y1, zu0, zu1) for s in (1, -1)]
     return flansch_flach(False, ohren)
 
@@ -100,7 +100,7 @@ def baugruppe():
 def main():
     OUT.mkdir(exist_ok=True)
     teile = baugruppe()
-    asm = cq.Assembly(name="heckmodul_v0_2")
+    asm = cq.Assembly(name="heckmodul_v0_3")
     ges = 0.0
     for n, w in teile.items():
         m = w.val().Volume() * RHO

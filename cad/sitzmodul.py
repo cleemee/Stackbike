@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Stackbike Sitzmodul v0.2, parametrisches Modell (Issue #2)
+Stackbike Sitzmodul v0.3, parametrisches Modell (Issue #2)
 
 v0.2: Rohrfachwerk aus runden Standard-Edelstahlrohren statt Kasten aus Seitenblechen.
 Bleche nur noch, wo es nicht anders geht: die beiden Modulflansche.
@@ -47,9 +47,9 @@ P = dict(
 
     # Modul
     laenge=600.0,      # Flansch-Außenseite bis Flansch-Außenseite
-    rohr_d=42.4, rohr_t=3.2,   # Gurtrohre 42,4 x 3,2, Lean-Duplex 1.4162 (Naht am Flansch!)
+    rohr_d=48.3, rohr_t=4.0,   # Gurtrohre 48,3 x 4,0, Lean-Duplex 1.4162 (Naht am Flansch, E15)
     rohr_e=75.0,       # Gurtrohre bei z = ±75 an den Flanschen
-    gurt="42,4x3,2", sattel="42,4x2,0", diag="26,9x2,0",
+    gurt="48,3x4,0", sattel="42,4x2,0", diag="26,9x2,0",
     diag_vorn_x=70.0,  # Diagonale vorn: Tretlager -> Oberrohr bei x = 70
     diag_hinten=(330.0, 540.0),  # Diagonale hinten: Oberrohr x = 330 -> Unterrohr x = 540
 
@@ -199,7 +199,7 @@ def main():
     blau, rohr, blech = (0.27, 0.51, 0.71), (0.75, 0.75, 0.78), (0.83, 0.83, 0.83)
     farben = dict(flansch_vorn=blau, flansch_hinten=blau, passstifte=(0.1, 0.1, 0.1),
                   tretlagergehaeuse=(0.5, 0.5, 0.5), lochleiste_akku=(0.95, 0.6, 0.1))
-    asm = cq.Assembly(name="sitzmodul_v0_2")
+    asm = cq.Assembly(name="sitzmodul_v0_3")
     gesamt = 0.0
     print(f"{'Teil':22s} {'Masse kg':>8s}")
     for name, w in teile.items():
