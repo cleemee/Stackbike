@@ -75,3 +75,11 @@ Was festgelegt wurde und warum. Neue Entscheidungen unten anhängen, alte nicht 
 **Entscheidung:** Pläne unter CERN-OHL-S, der Name bleibt geschützt. Die erste Kampagne verkauft Laserteile, Rohre und Pläne, kein fertiges E-Bike.
 
 **Warum:** Wer ein fertiges Elektrofahrzeug verkauft, braucht Konformitätsprüfungen für Rahmen, Elektrik und Akku. Ein Bausatz aus Rahmenteilen hat eine viel niedrigere Einstiegshürde und passt zur Selbstbau-Zielgruppe. Ein selbst entwickelter Akku kommt aus demselben Grund frühestens später.
+
+## E16: Der 0815-Solorahmen wird nach ISO-Prüflasten mit Reserve ausgelegt
+
+**Entscheidung (11. Dezember 2026):** Zuerst wird ein ganz normaler Diamantrahmen ohne Module gebaut ([Berechnung](docs/berechnung/diamantrahmen.md)). Er muss die Prüflasten nach ISO 4210-6 an jeder Naht mit Reserve halten, die Nähte werden beschliffen und geprüft. Die strenge Dauergrenze aus E15 (jede Naht höchstens 70 % der zulässigen Dauerschwingbreite) gilt für diesen Rahmen nicht als Auslegungsregel. Ob er dauerhaft hält, wird mit Lasten gezeigt, die am Prototyp gemessen werden; erst danach wird gezielt verstärkt.
+
+**Warum:** Mit runden Normrohren liegen die Hauptnähte eines normalen Rahmens beim 2,5- bis 4-Fachen der E15-Grenze, wenn man mit geschätzten Lasten rechnet. Die Kettenstreben lassen sich zwischen Reifen und Kettenblatt nicht dicker machen. E15 würde aus dem 0815-Rahmen einen 12- bis 15-kg-Sonderrahmen machen, bevor überhaupt bekannt ist, wie groß die echten Lasten sind.
+
+**Gilt neben:** E15 (aus PR #16) bleibt für die Modulflansche bestehen.

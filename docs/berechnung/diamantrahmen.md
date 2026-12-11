@@ -112,7 +112,7 @@ gut 2-Fachen. Die Grenze ist für die Flanschnähte gemacht worden, bei einem no
 mit Normrohren nur mit viel dickeren Rohren. An den Kettenstreben geht das gar nicht, weil 21,3 mm schon das
 Größte ist, was zwischen Reifen und Kettenblatt passt. Dafür bräuchte es ein Blech-Joch statt runder Streben.
 
-Was das bedeutet, steht als Entscheidung im PR. Vorschlag: Für den 0815-Rahmen gilt "ISO-Prüflasten mit Reserve,
+**Entschieden (E16, 11. Dezember 2026):** Für den 0815-Rahmen gilt "ISO-Prüflasten mit Reserve,
 Nähte beschliffen und geprüft". Die Dauerfestigkeit für 1000 Jahre wird nicht mit geschätzten Lasten, sondern mit
 **gemessenen** Lasten nachgewiesen (Dehnmessstreifen am Prototyp, haltbarkeit.md Punkt 5). Echte Fahrlasten sind
 meist viel kleiner als 700 N bei jedem Tritt; erst die Messung zeigt, ob und wo verstärkt werden muss.
